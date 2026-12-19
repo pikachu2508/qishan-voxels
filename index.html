@@ -205,7 +205,7 @@ body,html{height:100%}
  </div>
  <footer>示意图　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></footer>
 </dialog>
-<script type="application/json" id="project-archive">{"pitch":"旗山漫游把福建师范大学旗山校区搭成可以走进去的方块校园。打开网页，从钟楼望向旗山大道，再沿湖边的步桥走一段。","entries":[{"date":"2026-12-19","title":"从钟楼认出旗山","change":"用钟楼的四面钟盘、又玄图书馆的双翼和东门校名墙确定几个最容易认路的方向，再补上教学楼、生活区、田径场和星雨湖。","why":"一座能自由转动的方块校园，需要从多个角度都能认出建筑。","evidence":"对照校方照片与校区图检查地标，普通楼群、远山和绿化按整体风格建模。"},{"date":"2026-12-20","title":"从空中落到步桥上","change":"为 17 个地点分别设置航拍和步行视角，调整遮挡，补上跨水路段。加入三种光照、自动导览、触屏摇杆和全校俯瞰。","why":"同一条路，从高处看很清楚，走到地面却可能正对树冠或栏杆。","evidence":"检查了全部步行起点和沿桥通行高度。桌面浏览器与手机模拟视口验证了视角切换、地图跳转、移动及缩放。实际流畅度取决于设备。"}]}</script>
+<script type="application/json" id="project-archive">{"pitch":"旗山漫游把福建师范大学旗山校区搭成可以走进去的方块校园。打开网页，从钟楼望向旗山大道，再沿湖边的步桥走一段。","entries":[{"date":"2026-12-19","title":"从钟楼认出旗山","change":"用钟楼的四面钟盘、又玄图书馆的双翼和东门校名墙确定几个最容易认路的方向，再补上教学楼、生活区、田径场和星雨湖。","why":"一座能自由转动的方块校园，需要从多个角度都能认出建筑。","evidence":"对照校方照片与校区图检查地标，普通楼群、远山和绿化按整体风格建模。"},{"date":"2026-12-20","title":"从空中落到步桥上","change":"为 17 个地点分别设置航拍和步行视角，调整遮挡，补上跨水路段。加入三种光照、自动导览、触屏摇杆和全校俯瞰。","why":"同一条路，从高处看很清楚，走到地面却可能正对树冠或栏杆。","evidence":"检查了全部步行起点和沿桥通行高度。桌面浏览器与手机模拟视口验证了视角切换、地图跳转、移动及缩放。实际流畅度取决于设备。"},{"date":"2026-12-20","title":"弱网下分段载入校园","change":"保留全部方块，把相邻方块的坐标差、尺寸和颜色分开存储。网页先显示载入进度，五段模型数据并行下载，失败的部分可单独重试。离线版仍可直接打开。","why":"第一版离线打开很快，部署到 GitHub Pages 后，网络波动却让整页下载一度超时。","evidence":"从压缩包还原并逐个比对 111,600 个方块。桌面和手机模拟视口都从公开地址进入了校园，七个文件与发布版一致。网络和设备仍会影响实际载入时间。"}]}</script>
 <script id="packed" type="text/plain"></script><script>// Shipped only in the public build. Each range can retry independently.
 (function(){
  const files=[["campus-a9eccd0146.bin",100000],["campus-444512b573.bin",100000],["campus-2742c8d662.bin",100000],["campus-2a39231f25.bin",100000],["campus-feb4b1e36e.bin",48814]];
@@ -252,7 +252,15 @@ body,html{height:100%}
    return arr;
  });
  window.campusParts.catch(()=>{});
- window.campusScriptFail=fail;
+ let retry=0;
+ window.campusScriptFail=()=>{
+   if(retry>=2){fail();return}
+   const path=document.querySelector('script[src]').getAttribute('src');
+   const script=document.createElement('script');
+   script.onerror=window.campusScriptFail;
+   script.src=path+'?attempt='+(++retry);
+   setTimeout(()=>document.body.appendChild(script),320*retry);
+ };
 })();
 </script>
 <!--
