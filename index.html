@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<script>(function(){const{file:C,bytes:l,sha:P,sources:g}={file:"qishan-375781cf0ec079fcc197.bin",bytes:196933,sha:"375781cf0ec079fcc197d96b269aab3cfe0d9f3e8a256edba1fc03c9752ce2c6",sources:["https://cdn.jsdmirror.com/gh/pikachu2508/qishan-voxels@ee768f6689434851f8f94576efe36b904c4a28af/qishan-375781cf0ec079fcc197.bin","https://testingcf.jsdelivr.net/gh/pikachu2508/qishan-voxels@ee768f6689434851f8f94576efe36b904c4a28af/qishan-375781cf0ec079fcc197.bin","https://gcore.jsdelivr.net/gh/pikachu2508/qishan-voxels@ee768f6689434851f8f94576efe36b904c4a28af/qishan-375781cf0ec079fcc197.bin","./qishan-375781cf0ec079fcc197.bin"]},u=new Promise(e=>{document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e,{once:!0}):e()}),m=new URL(C,location.href).href,S=async e=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",e)),t=>t.toString(16).padStart(2,"0")).join(""),d=()=>document.querySelector("#loading p");let f=0,v=0;function T(e){const t=Math.min(99,Math.floor(e*100/l));t<=f||(f=t,u.then(()=>{const r=document.querySelector(".track div");r.style.animation="none",r.style.transition="width .15s",r.style.width=f+"%",d().textContent="\u6B63\u5728\u8F7D\u5165\u6821\u56ED\u3000"+f+"%"}))}async function k(e){if(e.length!==l||await S(e)!==P)throw Error("Unverified campus bundle");return e}async function A(){const e=new AbortController,{signal:t}=e,r=[];let i=null;const h=async(a,o)=>{const c=new AbortController,s=()=>c.abort();t.addEventListener("abort",s,{once:!0});let n;const U=()=>{clearTimeout(n),n=setTimeout(s,o===g.length-1?20500:1e4)};try{U();const p=await fetch(a,{cache:v?"reload":"force-cache",credentials:"omit",referrerPolicy:"no-referrer",signal:c.signal});if(!p.ok)throw Error("HTTP "+p.status);const E=p.body.getReader(),b=new Uint8Array(l);let y=0;for(;;){const{done:R,value:x}=await E.read();if(R)break;U(),b.set(x,y),y+=x.byteLength,T(y)}if(y!==l)throw Error("Truncated data");return await k(b),{data:b,origin:new URL(a,location.href).hostname}}finally{clearTimeout(n),t.removeEventListener("abort",s),s()}},w=window.caches?.open("qishan-verified-v1").catch(()=>{});w&&r.push((async()=>{const o=await(await w)?.match(m);if(!o)throw Error("No saved copy");return{data:await k(new Uint8Array(await o.arrayBuffer())),origin:"cache"}})());let L;for(const[a,o]of g.entries()){const c=L;let s;L=new Promise(n=>{s=n}),r.push((async()=>{if(a&&await Promise.race([c,new Promise(n=>setTimeout(n,[0,450,950,1750][a]))]),t.aborted)throw Error("Already loaded");try{return await h(o,a)}catch(n){throw s(),n}})())}try{i=await Promise.any(r)}finally{e.abort()}return performance.mark("download-ready",{detail:i.origin}),w&&i.origin!=="cache"&&w.then(async a=>{if(!a)return;await a.put(m,new Response(i.data));const o=(await a.keys()).filter(c=>c.url!==m);for(const c of o.slice(0,-1))await a.delete(c)}).catch(()=>{}),i.data}async function q(){if(document.body?.removeAttribute("data-ready"),f=0,!window.crypto?.subtle||!window.DecompressionStream){await u,document.body.dataset.ready="error",d().textContent="\u8BF7\u7528\u65B0\u7248\u6D4F\u89C8\u5668\u901A\u8FC7 HTTPS \u6253\u5F00\uFF0C\u6216\u4F7F\u7528\u79BB\u7EBF\u7248\u3002";return}try{const e=await A(),t=new DataView(e.buffer).getUint32(0,!0)+4;window.campusParts=Promise.resolve(e.subarray(4,t));const r=new Blob([e.subarray(t)]).stream().pipeThrough(new DecompressionStream("gzip")),i=await new Response(r).arrayBuffer(),h=URL.createObjectURL(new Blob([i],{type:"text/javascript"}));await u;try{d().textContent="\u6B63\u5728\u7ED8\u5236\u6821\u56ED\u2026",await import(h)}finally{URL.revokeObjectURL(h)}}catch{await u,document.body.dataset.ready="error",d().textContent="\u6682\u65F6\u65E0\u6CD5\u8F7D\u5165\u6821\u56ED\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002";const t=document.createElement("button");t.textContent="\u91CD\u65B0\u52A0\u8F7D",t.onclick=()=>{t.remove(),v++,d().textContent="\u6B63\u5728\u8F7D\u5165\u6821\u56ED\u2026",q()},document.querySelector("#loading").appendChild(t)}}q()})();
+</script>
 <meta name="theme-color" content="#19353e">
 <title>旗山漫游｜福建师范大学旗山校区</title>
 <meta name="description" content="从钟楼到星雨湖，在浏览器里探索福建师范大学旗山校区的方块世界。可自由航拍、步行和切换光照。">
@@ -72,7 +75,7 @@ header{position:absolute;display:flex;left:var(--g);right:var(--g);top:max(23px,
 #tags button:after{content:'';position:absolute;left:50%;top:100%;height:14px;border-left:2px solid white}
 #stick{display:none;position:absolute;bottom:155px;left:24px;background:#142c4280;border:2px solid #fff6;width:96px;height:96px;border-radius:50%;pointer-events:auto;touch-action:none}
 #stick div{width:43px;height:43px;position:absolute;left:calc(50% - 21.5px);top:calc(50% - 21.5px);border-radius:50%;background:#e8fff5d6;border:2px solid #16373824;box-shadow:0 3px 10px #152e4194}
-#loading{background:linear-gradient(160deg,#183f4b,#10242e);display:flex;flex-flow:column;align-items:center;justify-content:center;transition:opacity .4s;z-index:3}
+#loading{background:linear-gradient(160deg,#183f4b,#10242e);display:flex;flex-flow:column;align-items:center;justify-content:center;transition:opacity .17s;z-index:3}
 #loadMark canvas{width:96px;image-rendering:pixelated}
 #loading h1{font-size:28px;letter-spacing:5px;margin:13px 0 3px}
 #loading p{font-size:14px;color:#c0d5d6}
@@ -81,6 +84,7 @@ header{position:absolute;display:flex;left:var(--g);right:var(--g);top:max(23px,
 @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 body[data-ready=yes] #loading{opacity:0;pointer-events:none}
 body[data-ready=error] .track{display:none}
+#loading button{background:var(--green);border-radius:20px;padding:9px 24px;color:var(--ink);font-weight:600}
 [hidden],body.clean #hud,body.clean #scrim{display:none!important}
 dialog{width:min(94vw,520px);color:#f1f6fa;padding:26px 28px;max-height:86dvh;line-height:1.75;background:#132a34f7;overscroll-behavior:contain}
 dialog::backdrop{background:#07182060;backdrop-filter:blur(5px)}
@@ -364,7 +368,7 @@ body[data-route=food] #tags button:before{background:var(--amber)}
  </div>
  <footer>示意图　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></footer>
 </dialog>
-<script type="application/json" id="project-archive">{"pitch":"旗山漫游把福建师范大学旗山校区搭成可以走进去的方块校园。打开网页，从钟楼望向旗山大道，再沿湖边的步桥走一段。","entries":[{"date":"2026-12-19","title":"从钟楼认出旗山","change":"用钟楼的四面钟盘、又玄图书馆的双翼和东门校名墙确定几个最容易认路的方向，再补上教学楼、生活区、田径场和星雨湖。","why":"一座能自由转动的方块校园，需要从多个角度都能认出建筑。","evidence":"对照校方照片与校区图检查地标，普通楼群、远山和绿化按整体风格建模。"},{"date":"2026-12-20","title":"从空中落到步桥上","change":"为 17 个地点分别设置航拍和步行视角，调整遮挡，补上跨水路段。加入三种光照、自动导览、触屏摇杆和全校俯瞰。","why":"同一条路，从高处看很清楚，走到地面却可能正对树冠或栏杆。","evidence":"检查了全部步行起点和沿桥通行高度。桌面浏览器与手机模拟视口验证了视角切换、地图跳转、移动及缩放。实际流畅度取决于设备。"},{"date":"2026-12-20","title":"弱网下分段载入校园","change":"保留全部方块，把相邻方块的坐标差、尺寸和颜色分开存储。网页先显示载入进度，五段模型数据并行下载，失败的部分可单独重试。离线版仍可直接打开。","why":"第一版离线打开很快，部署到 GitHub Pages 后，网络波动却让整页下载一度超时。","evidence":"从压缩包还原并逐个比对 111,600 个方块。桌面和手机模拟视口都从公开地址进入了校园，七个文件与发布版一致。网络和设备仍会影响实际载入时间。"},{"date":"2026-12-20","title":"从地图找到食堂的门","change":"在地图里搜“槿灿园”，镜头会靠近桃苑三楼的招牌。底栏可以切换地标和食堂两条路线。沿七处楼址能看见十四家餐厅，也能从兰苑过桥到河西的和熙园。","why":"从宿舍出发找餐厅时，知道名字还不够。嘉树园、桃李园和槿灿园在桃苑的同一栋楼里，走近要能分清入口和楼层。","evidence":"按学校后勤名录、校园图与实拍核对楼址和入口。桌面和手机模拟视口逐一检查了餐厅近景、步行落点和切换路线。楼高、教工餐厅外墙及河西楼群为近似建模，开放室外漫游。"},{"date":"2026-12-20","title":"网络中断后继续载入校园","change":"把浏览器程序和模型都分成小段下载。自动重试仍未成功时，点“继续加载”，只补齐当前页面缺少的部分。地图也能按行政楼教工餐厅的全称查找。","why":"加入河西和食堂后，公网测试里有几段模型下载超时。重新打开网页会让已经拿到的部分也跟着等。","evidence":"在本地模拟所有分段首轮失败，以及单个分段连续四次失败。前者自动恢复，后者只需再请求一个分段。在桌面和手机模拟视口确认了十四个餐厅全称均能匹配。实际加载时间受网络影响。"}]}</script>
+<script type="application/json" id="project-archive">{"pitch":"旗山漫游把福建师范大学旗山校区搭成可以走进去的方块校园。打开网页，从钟楼望向旗山大道，再沿湖边的步桥走一段。","entries":[{"date":"2026-12-19","title":"从钟楼认出旗山","change":"用钟楼的四面钟盘、又玄图书馆的双翼和东门校名墙确定几个最容易认路的方向，再补上教学楼、生活区、田径场和星雨湖。","why":"一座能自由转动的方块校园，需要从多个角度都能认出建筑。","evidence":"对照校方照片与校区图检查地标，普通楼群、远山和绿化按整体风格建模。"},{"date":"2026-12-20","title":"从空中落到步桥上","change":"为 17 个地点分别设置航拍和步行视角，调整遮挡，补上跨水路段。加入三种光照、自动导览、触屏摇杆和全校俯瞰。","why":"同一条路，从高处看很清楚，走到地面却可能正对树冠或栏杆。","evidence":"检查了全部步行起点和沿桥通行高度。桌面浏览器与手机模拟视口验证了视角切换、地图跳转、移动及缩放。实际流畅度取决于设备。"},{"date":"2026-12-20","title":"弱网下分段载入校园","change":"保留全部方块，把相邻方块的坐标差、尺寸和颜色分开存储。网页先显示载入进度，五段模型数据并行下载，失败的部分可单独重试。离线版仍可直接打开。","why":"第一版离线打开很快，部署到 GitHub Pages 后，网络波动却让整页下载一度超时。","evidence":"从压缩包还原并逐个比对 111,600 个方块。桌面和手机模拟视口都从公开地址进入了校园，七个文件与发布版一致。网络和设备仍会影响实际载入时间。"},{"date":"2026-12-20","title":"从地图找到食堂的门","change":"在地图里搜“槿灿园”，镜头会靠近桃苑三楼的招牌。底栏可以切换地标和食堂两条路线。沿七处楼址能看见十四家餐厅，也能从兰苑过桥到河西的和熙园。","why":"从宿舍出发找餐厅时，知道名字还不够。嘉树园、桃李园和槿灿园在桃苑的同一栋楼里，走近要能分清入口和楼层。","evidence":"按学校后勤名录、校园图与实拍核对楼址和入口。桌面和手机模拟视口逐一检查了餐厅近景、步行落点和切换路线。楼高、教工餐厅外墙及河西楼群为近似建模，开放室外漫游。"},{"date":"2026-12-20","title":"网络中断后继续载入校园","change":"把浏览器程序和模型都分成小段下载。自动重试仍未成功时，点“继续加载”，只补齐当前页面缺少的部分。地图也能按行政楼教工餐厅的全称查找。","why":"加入河西和食堂后，公网测试里有几段模型下载超时。重新打开网页会让已经拿到的部分也跟着等。","evidence":"在本地模拟所有分段首轮失败，以及单个分段连续四次失败。前者自动恢复，后者只需再请求一个分段。在桌面和手机模拟视口确认了十四个餐厅全称均能匹配。实际加载时间受网络影响。"},{"date":"2026-12-20","title":"首屏只取一份校园资源","change":"把重复的建筑、道路和植被改为在浏览器里按原坐标生成，补入 Blender 专有细节。一个资源包就能开始漫游。页面优先从实测较快的镜像取回文件，遇到延迟或校验错误会换线路，原站也保留完整副本。","why":"第一次打开食堂版，实测等了八十多秒。十四段文件里任何一段超时，镜头就一直停在加载页。","evidence":"逐项比对了 137,446 个方块、170 处题字和地图数据。程序与场景合计从约 643 KB 降到 197 KB。模拟主线路无响应、内容有误和全部中断后再试，均能进入校园。各地首次打开速度仍取决于网络和设备。"}]}</script>
 <script id="packed" type="text/plain"></script>
 <!--
 Third party license
@@ -391,83 +395,4 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -->
-<script>// Public site only. Cache immutable parts, retry stalled streams individually,
-// limit simultaneous transfers. Keep loaded data on a manual network retry.
-(function(){
- const files=[["tour-bec8327837.bin",48000,"bec8327837d2bd0759994b4c5f47dc1461bb0ca8b34a18a136f76189a0786a6c"],["tour-b0bee91c15.bin",48000,"b0bee91c15b69c1d24d348d2a57cd9082975065975c6f0ba811dcfb0a71f0fc1"],["tour-2fa8b779cb.bin",44364,"2fa8b779cb76b2ba748fb442c23dcbe6a371c69065bd91a4ae7aaa98e3819aac"],["campus-79473220d6.bin",48000,"79473220d62b941766b7172c9f8c6bc4ace82495ce12850be5bcf928ee922265"],["campus-e5c42dbd3d.bin",48000,"e5c42dbd3d2ce3abe543648d5021b4ff2a68f5e6b36282696edb4709bbb619f2"],["campus-f5f4e48139.bin",48000,"f5f4e48139831b594cce44507f70ab171733ae29875f1dc2f1a5ec3d8550325c"],["campus-c95041ac11.bin",48000,"c95041ac11d14d3b2cf88d11e5aa51fcb421a5be07af5bb17606178a2c6224b9"],["campus-f591ad0049.bin",48000,"f591ad0049306d56e30bf65a9d99e670ecfec3f76dacda7ab2b4ac7fdebcb18d"],["campus-122b920036.bin",48000,"122b920036f8e6f252775279c97df9a0ba9ade2ab2eed2601e034e2f798ccbe7"],["campus-fe437c2cab.bin",48000,"fe437c2cabf28f5caa65f64d0ceb70dcf046580bc60afaecbb55fa30f16e3a01"],["campus-15720d6122.bin",48000,"15720d6122ea4a3957c455b534adcae32cffbf00b1e7df4285e5195b6137abb8"],["campus-0353924a04.bin",48000,"0353924a046ea32111a433261194cb7c8f63075413020037636e98d049a9bce4"],["campus-01dfc4b371.bin",48000,"01dfc4b3712bf83411ee3125711923bfb7b18562322d18d588e6bfba16d90e23"],["campus-8aa7ee072e.bin",23017,"8aa7ee072e6392eba30b9d6aa132ec351c069826ba023b252e6a9d7dc4192255"]],split=3;
- const label=document.querySelector('#loading p'),bar=document.querySelector('.track div');
- const counts=files.map(()=>0),ready=files.map(()=>null);
- const total=files.reduce((n,p)=>n+p[1],0);
- const retry=document.createElement('button');
- retry.textContent='继续加载';
- let page=0;
- function update(){
-   const pct=Math.floor(100*counts.reduce((a,b)=>a+b,0)/total);
-   label.textContent=pct===100?'正在准备三维场景…':'正在载入校园　'+pct+'%';
-   bar.style.animation='none';bar.style.transition='width .18s';bar.style.width=pct+'%';
- }
- async function read(i){
-   const [name,size,digest]=files[i];
-   for(let k=0;k<4;k++){
-     const controller=new AbortController();
-     let timer;
-     function timeout(){
-       clearTimeout(timer);timer=setTimeout(()=>controller.abort(),[7400,11500,18200,28500][k]);
-     }
-     try{
-       timeout();
-       const attempt=page*4+k;
-       const r=await fetch(name+(attempt?'?attempt='+attempt:''),{signal:controller.signal,cache:attempt?'reload':'force-cache'});
-       if(!r.ok)throw Error('Unavailable');
-       const input=r.body.getReader(),bytes=new Uint8Array(size);
-       let offset=0;
-       while(true){
-         const {value,done}=await input.read();
-         if(done)break;
-         timeout();bytes.set(value,offset);offset+=value.length;
-         counts[i]=Math.max(counts[i],offset);update();
-       }
-       if(offset!==size)throw Error('Incomplete file');
-       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-       if(hash!==digest)throw Error('Invalid file');
-       ready[i]=bytes;return;
-     }catch(e){
-       controller.abort();
-       if(k===3)return;
-     }finally{clearTimeout(timer)}
-   }
- }
-
- async function load(){
-   retry.remove();document.body.removeAttribute('data-ready');update();
-   const remaining=files.map((_,i)=>i).filter(i=>!ready[i]);
-   // Let independent chunks make progress instead of waiting on one stalled connection.
-   const pending=remaining.map(i=>i);
-   async function worker(){
-     while(pending.length)await read(pending.shift());
-   }
-   await Promise.all(Array.from({length:4},worker));
-   if(ready.includes(null)){
-     page++;document.body.dataset.ready='error';
-     label.textContent='下载中断，已保留完成的部分。';
-     retry.onclick=start;document.querySelector('#loading').appendChild(retry);return;
-   }
-   const data=new Uint8Array(ready.slice(split).reduce((sum,b)=>sum+b.length,0));
-   let pointer=0;
-   for(let i=split;i<ready.length;i++){data.set(ready[i],pointer);pointer+=ready[i].length}
-   window.campusParts=Promise.resolve(data);
-   const stream=new Blob(ready.slice(0,split)).stream().pipeThrough(new DecompressionStream('gzip'));
-   const source=await new Response(stream).arrayBuffer();
-   const src=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
-   try{await import(src)}finally{URL.revokeObjectURL(src)}
- }
- const start=()=>load().catch(e=>{
-    console.error(e);document.body.dataset.ready='error';
-    label.textContent='页面启动失败，请使用新版浏览器重试。';
-    retry.onclick=()=>location.reload();document.querySelector('#loading').appendChild(retry);
- });
- if(!window.crypto?.subtle||!window.DecompressionStream){
-    document.body.dataset.ready='error';label.textContent='请通过 HTTPS 或本地离线版，用新版浏览器打开。';
- }else start();
-})();
-</script></body></html>
+</body></html>
