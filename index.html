@@ -282,7 +282,7 @@ body[data-route=food] #tags button:before{background:var(--amber)}
 @media(min-width:721px) and (max-height:580px){#dock button{width:70px}}
 @media(min-width:985px) and (max-height:580px){#dock button{width:78px}}
 
-</style><link rel="preload" as="script" href="tour-4da8ceea6d.js"></head>
+</style></head>
 <body>
 <canvas id="scene" aria-label="福建师范大学旗山校区三维场景" tabindex="0"></canvas>
 <div id="scrim"></div>
@@ -364,64 +364,8 @@ body[data-route=food] #tags button:before{background:var(--amber)}
  </div>
  <footer>示意图　<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></footer>
 </dialog>
-<script type="application/json" id="project-archive">{"pitch":"旗山漫游把福建师范大学旗山校区搭成可以走进去的方块校园。打开网页，从钟楼望向旗山大道，再沿湖边的步桥走一段。","entries":[{"date":"2026-12-19","title":"从钟楼认出旗山","change":"用钟楼的四面钟盘、又玄图书馆的双翼和东门校名墙确定几个最容易认路的方向，再补上教学楼、生活区、田径场和星雨湖。","why":"一座能自由转动的方块校园，需要从多个角度都能认出建筑。","evidence":"对照校方照片与校区图检查地标，普通楼群、远山和绿化按整体风格建模。"},{"date":"2026-12-20","title":"从空中落到步桥上","change":"为 17 个地点分别设置航拍和步行视角，调整遮挡，补上跨水路段。加入三种光照、自动导览、触屏摇杆和全校俯瞰。","why":"同一条路，从高处看很清楚，走到地面却可能正对树冠或栏杆。","evidence":"检查了全部步行起点和沿桥通行高度。桌面浏览器与手机模拟视口验证了视角切换、地图跳转、移动及缩放。实际流畅度取决于设备。"},{"date":"2026-12-20","title":"弱网下分段载入校园","change":"保留全部方块，把相邻方块的坐标差、尺寸和颜色分开存储。网页先显示载入进度，五段模型数据并行下载，失败的部分可单独重试。离线版仍可直接打开。","why":"第一版离线打开很快，部署到 GitHub Pages 后，网络波动却让整页下载一度超时。","evidence":"从压缩包还原并逐个比对 111,600 个方块。桌面和手机模拟视口都从公开地址进入了校园，七个文件与发布版一致。网络和设备仍会影响实际载入时间。"},{"date":"2026-12-20","title":"从地图找到食堂的门","change":"在地图里搜“槿灿园”，镜头会靠近桃苑三楼的招牌。底栏可以切换地标和食堂两条路线。沿七处楼址能看见十四家餐厅，也能从兰苑过桥到河西的和熙园。","why":"从宿舍出发找餐厅时，知道名字还不够。嘉树园、桃李园和槿灿园在桃苑的同一栋楼里，走近要能分清入口和楼层。","evidence":"按学校后勤名录、校园图与实拍核对楼址和入口。桌面和手机模拟视口逐一检查了餐厅近景、步行落点和切换路线。楼高、教工餐厅外墙及河西楼群为近似建模，开放室外漫游。"}]}</script>
-<script id="packed" type="text/plain"></script><script>// Shipped only in the public build. Each range can retry independently.
-(function(){
- const files=[["campus-8b9ae31a8a.bin",100000],["campus-65bfc02b73.bin",100000],["campus-d69b95088e.bin",100000],["campus-0d2e3ff831.bin",100000],["campus-348dfe9add.bin",100000],["campus-c42739efee.bin",3017]];
- const total=files.reduce((v,b)=>v+b[1],0);
- const label=document.querySelector('#loading p'),bar=document.querySelector('.track div');
- const counts=files.map(()=>0);
- const status=()=>{
-    const pct=Math.min(100,Math.floor(100*counts.reduce((a,b)=>a+b,0)/total));
-    label.textContent=pct===100?'正在准备三维场景…':'正在载入校园　'+pct+'%';
-    bar.style.animation='none';bar.style.width=pct+'%';bar.style.transition='width .22s';
- };
- status();
- const fail=()=>{
-   window.sceneFailed=true;document.body.dataset.ready='error';
-   label.textContent='网络连接暂时中断。';
-   if(document.querySelector('#loading button'))return;
-   const button=document.createElement('button');button.textContent='重新加载';button.onclick=()=>location.reload();
-   document.querySelector('#loading').append(button);
- };
- async function read([url,length],i){
-    for(let pass=0;pass<3;pass++){
-      const controller=new AbortController();let timer;
-      const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),25000)};
-      try{
-        reset();
-        const response=await fetch(url,{signal:controller.signal,cache:pass?'reload':'default'});
-        if(!response.ok)throw Error('Asset unavailable');
-        const body=response.body.getReader(),bytes=new Uint8Array(length);
-        let offset=0;
-        while(true){
-           const {value,done}=await body.read();
-           if(done)break;
-           reset();bytes.set(value,offset);offset+=value.length;counts[i]=offset;status();
-        }
-        if(offset!==length)throw Error('Asset incomplete');
-        return bytes;
-      }catch(e){if(pass===2){fail();throw e}}
-      finally{clearTimeout(timer)}
-    }
- }
- window.campusParts=Promise.all(files.map(read)).then(list=>{
-   const arr=new Uint8Array(total);let at=0;
-   for(const bytes of list){arr.set(bytes,at);at+=bytes.length}
-   return arr;
- });
- window.campusParts.catch(()=>{});
- let retry=0;
- window.campusScriptFail=()=>{
-   if(retry>=2){fail();return}
-   const path=document.querySelector('script[src]').getAttribute('src');
-   const script=document.createElement('script');
-   script.onerror=window.campusScriptFail;
-   script.src=path+'?attempt='+(++retry);
-   setTimeout(()=>document.body.appendChild(script),320*retry);
- };
-})();
-</script>
+<script type="application/json" id="project-archive">{"pitch":"旗山漫游把福建师范大学旗山校区搭成可以走进去的方块校园。打开网页，从钟楼望向旗山大道，再沿湖边的步桥走一段。","entries":[{"date":"2026-12-19","title":"从钟楼认出旗山","change":"用钟楼的四面钟盘、又玄图书馆的双翼和东门校名墙确定几个最容易认路的方向，再补上教学楼、生活区、田径场和星雨湖。","why":"一座能自由转动的方块校园，需要从多个角度都能认出建筑。","evidence":"对照校方照片与校区图检查地标，普通楼群、远山和绿化按整体风格建模。"},{"date":"2026-12-20","title":"从空中落到步桥上","change":"为 17 个地点分别设置航拍和步行视角，调整遮挡，补上跨水路段。加入三种光照、自动导览、触屏摇杆和全校俯瞰。","why":"同一条路，从高处看很清楚，走到地面却可能正对树冠或栏杆。","evidence":"检查了全部步行起点和沿桥通行高度。桌面浏览器与手机模拟视口验证了视角切换、地图跳转、移动及缩放。实际流畅度取决于设备。"},{"date":"2026-12-20","title":"弱网下分段载入校园","change":"保留全部方块，把相邻方块的坐标差、尺寸和颜色分开存储。网页先显示载入进度，五段模型数据并行下载，失败的部分可单独重试。离线版仍可直接打开。","why":"第一版离线打开很快，部署到 GitHub Pages 后，网络波动却让整页下载一度超时。","evidence":"从压缩包还原并逐个比对 111,600 个方块。桌面和手机模拟视口都从公开地址进入了校园，七个文件与发布版一致。网络和设备仍会影响实际载入时间。"},{"date":"2026-12-20","title":"从地图找到食堂的门","change":"在地图里搜“槿灿园”，镜头会靠近桃苑三楼的招牌。底栏可以切换地标和食堂两条路线。沿七处楼址能看见十四家餐厅，也能从兰苑过桥到河西的和熙园。","why":"从宿舍出发找餐厅时，知道名字还不够。嘉树园、桃李园和槿灿园在桃苑的同一栋楼里，走近要能分清入口和楼层。","evidence":"按学校后勤名录、校园图与实拍核对楼址和入口。桌面和手机模拟视口逐一检查了餐厅近景、步行落点和切换路线。楼高、教工餐厅外墙及河西楼群为近似建模，开放室外漫游。"},{"date":"2026-12-20","title":"网络中断后继续载入校园","change":"把浏览器程序和模型都分成小段下载。自动重试仍未成功时，点“继续加载”，只补齐当前页面缺少的部分。地图也能按行政楼教工餐厅的全称查找。","why":"加入河西和食堂后，公网测试里有几段模型下载超时。重新打开网页会让已经拿到的部分也跟着等。","evidence":"在本地模拟所有分段首轮失败，以及单个分段连续四次失败。前者自动恢复，后者只需再请求一个分段。在桌面和手机模拟视口确认了十四个餐厅全称均能匹配。实际加载时间受网络影响。"}]}</script>
+<script id="packed" type="text/plain"></script>
 <!--
 Third party license
 The MIT License
@@ -447,4 +391,83 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -->
-<script defer src="tour-4da8ceea6d.js" onerror="campusScriptFail()"></script></body></html>
+<script>// Public site only. Cache immutable parts, retry stalled streams individually,
+// limit simultaneous transfers. Keep loaded data on a manual network retry.
+(function(){
+ const files=[["tour-bec8327837.bin",48000,"bec8327837d2bd0759994b4c5f47dc1461bb0ca8b34a18a136f76189a0786a6c"],["tour-b0bee91c15.bin",48000,"b0bee91c15b69c1d24d348d2a57cd9082975065975c6f0ba811dcfb0a71f0fc1"],["tour-2fa8b779cb.bin",44364,"2fa8b779cb76b2ba748fb442c23dcbe6a371c69065bd91a4ae7aaa98e3819aac"],["campus-79473220d6.bin",48000,"79473220d62b941766b7172c9f8c6bc4ace82495ce12850be5bcf928ee922265"],["campus-e5c42dbd3d.bin",48000,"e5c42dbd3d2ce3abe543648d5021b4ff2a68f5e6b36282696edb4709bbb619f2"],["campus-f5f4e48139.bin",48000,"f5f4e48139831b594cce44507f70ab171733ae29875f1dc2f1a5ec3d8550325c"],["campus-c95041ac11.bin",48000,"c95041ac11d14d3b2cf88d11e5aa51fcb421a5be07af5bb17606178a2c6224b9"],["campus-f591ad0049.bin",48000,"f591ad0049306d56e30bf65a9d99e670ecfec3f76dacda7ab2b4ac7fdebcb18d"],["campus-122b920036.bin",48000,"122b920036f8e6f252775279c97df9a0ba9ade2ab2eed2601e034e2f798ccbe7"],["campus-fe437c2cab.bin",48000,"fe437c2cabf28f5caa65f64d0ceb70dcf046580bc60afaecbb55fa30f16e3a01"],["campus-15720d6122.bin",48000,"15720d6122ea4a3957c455b534adcae32cffbf00b1e7df4285e5195b6137abb8"],["campus-0353924a04.bin",48000,"0353924a046ea32111a433261194cb7c8f63075413020037636e98d049a9bce4"],["campus-01dfc4b371.bin",48000,"01dfc4b3712bf83411ee3125711923bfb7b18562322d18d588e6bfba16d90e23"],["campus-8aa7ee072e.bin",23017,"8aa7ee072e6392eba30b9d6aa132ec351c069826ba023b252e6a9d7dc4192255"]],split=3;
+ const label=document.querySelector('#loading p'),bar=document.querySelector('.track div');
+ const counts=files.map(()=>0),ready=files.map(()=>null);
+ const total=files.reduce((n,p)=>n+p[1],0);
+ const retry=document.createElement('button');
+ retry.textContent='继续加载';
+ let page=0;
+ function update(){
+   const pct=Math.floor(100*counts.reduce((a,b)=>a+b,0)/total);
+   label.textContent=pct===100?'正在准备三维场景…':'正在载入校园　'+pct+'%';
+   bar.style.animation='none';bar.style.transition='width .18s';bar.style.width=pct+'%';
+ }
+ async function read(i){
+   const [name,size,digest]=files[i];
+   for(let k=0;k<4;k++){
+     const controller=new AbortController();
+     let timer;
+     function timeout(){
+       clearTimeout(timer);timer=setTimeout(()=>controller.abort(),[7400,11500,18200,28500][k]);
+     }
+     try{
+       timeout();
+       const attempt=page*4+k;
+       const r=await fetch(name+(attempt?'?attempt='+attempt:''),{signal:controller.signal,cache:attempt?'reload':'force-cache'});
+       if(!r.ok)throw Error('Unavailable');
+       const input=r.body.getReader(),bytes=new Uint8Array(size);
+       let offset=0;
+       while(true){
+         const {value,done}=await input.read();
+         if(done)break;
+         timeout();bytes.set(value,offset);offset+=value.length;
+         counts[i]=Math.max(counts[i],offset);update();
+       }
+       if(offset!==size)throw Error('Incomplete file');
+       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+       if(hash!==digest)throw Error('Invalid file');
+       ready[i]=bytes;return;
+     }catch(e){
+       controller.abort();
+       if(k===3)return;
+     }finally{clearTimeout(timer)}
+   }
+ }
+
+ async function load(){
+   retry.remove();document.body.removeAttribute('data-ready');update();
+   const remaining=files.map((_,i)=>i).filter(i=>!ready[i]);
+   // Let independent chunks make progress instead of waiting on one stalled connection.
+   const pending=remaining.map(i=>i);
+   async function worker(){
+     while(pending.length)await read(pending.shift());
+   }
+   await Promise.all(Array.from({length:4},worker));
+   if(ready.includes(null)){
+     page++;document.body.dataset.ready='error';
+     label.textContent='下载中断，已保留完成的部分。';
+     retry.onclick=start;document.querySelector('#loading').appendChild(retry);return;
+   }
+   const data=new Uint8Array(ready.slice(split).reduce((sum,b)=>sum+b.length,0));
+   let pointer=0;
+   for(let i=split;i<ready.length;i++){data.set(ready[i],pointer);pointer+=ready[i].length}
+   window.campusParts=Promise.resolve(data);
+   const stream=new Blob(ready.slice(0,split)).stream().pipeThrough(new DecompressionStream('gzip'));
+   const source=await new Response(stream).arrayBuffer();
+   const src=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+   try{await import(src)}finally{URL.revokeObjectURL(src)}
+ }
+ const start=()=>load().catch(e=>{
+    console.error(e);document.body.dataset.ready='error';
+    label.textContent='页面启动失败，请使用新版浏览器重试。';
+    retry.onclick=()=>location.reload();document.querySelector('#loading').appendChild(retry);
+ });
+ if(!window.crypto?.subtle||!window.DecompressionStream){
+    document.body.dataset.ready='error';label.textContent='请通过 HTTPS 或本地离线版，用新版浏览器打开。';
+ }else start();
+})();
+</script></body></html>
